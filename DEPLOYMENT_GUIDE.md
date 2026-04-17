@@ -1,41 +1,37 @@
-# Deployment Guide - gentlesprings.care
-Project: High-Empathy Redesign
-Focus: Stealth Admin, Glassmorphism, and Performance
+# Gentle Springs Redesign - Deployment & Staging Guide
+
+## 1. Local Staging (Docker)
+Instead of manual environment setups, use Docker to run the project.
+
+### Backend Configuration
+- Image: Python 3.11-slim
+- Port: 12842
+- Command: `uvicorn main:app --host 0.0.0.0 --port 12842`
+
+### Frontend Configuration
+- Image: Node 20-alpine
+- Port: 12843
+
+### Running via Docker Compose
+Create a `docker-compose.yml` in the root directory to orchestrate both services.
+(Refer to the Docker setup provided by Hermes Agent).
 
 ---
 
-## 1. Frontend Deployment (Next.js)
-The frontend is designed for high-performance and SEO.
+## 2. Production Hosting Options
 
-### Recommended Hosting: Vercel or Netlify
-1. **Connect Repository:** Link the `gentlesprings-redesign` repo.
-2. **Build Command:** `npm run build` (or `yarn build`).
-3. **Environment Variables:**
-   - `NEXT_PUBLIC_API_URL`: The URL of your deployed FastAPI backend (e.g., `https://api.gentlesprings.care`).
+### Option A: Hetzner Cloud (VPS)
+- **Cost:** ~$4-6/mo
+- **OS:** Ubuntu 22.04/24.04
+- **Deployment:** Docker Compose.
 
----
-
-## 2. Backend Deployment (FastAPI + PostgreSQL)
-The backend implements the "Stealth Profile" to ensure the admin portal is hidden.
-
-### Recommended Hosting: Railway.app or DigitalOcean App Platform
-1. **Database:** Provision a managed PostgreSQL instance.
-2. **Env Vars:**
-   - `DATABASE_URL`: Connection string for PostgreSQL.
-   - `SECRET_ADMIN_PATH`: The obfuscated route for your admin portal (e.g., `gs-internal-portal-x92`).
-   - `ADMIN_SECRET_KEY`: A strong key for JWT authentication.
-3. **CORS Config:** Ensure the backend only accepts requests from your frontend domain.
+### Option B: Raspberry Pi (Self-Hosted)
+- **Cost:** $0/mo
+- **Connectivity:** Cloudflare Tunnel (cloudflared)
+- **Benefit:** Bypasses CGNAT and router port forwarding.
 
 ---
 
-## 3. Deployment Checklist
-- [ ] **DNS:** Set up `gentlesprings.care` to point to the frontend provider.
-- [ ] **SSL:** Ensure HTTPS is active (handled by Vercel/Railway).
-- [ ] **SEO:** Add the `sitemap.xml` and `robots.txt` (blocking the admin path).
-- [ ] **Lead Test:** Submit a test "Conversational Form" and verify it appears in the Admin Kanban board.
-
----
-
-## 4. Maintenance
-- **Lead Management:** Use the stealth admin route to move leads from `New` $\rightarrow$ `Contacted` $\rightarrow$ `Onboarded`.
-- **Analytics:** Check the internal dashboard for conversion rates and care-type distribution.
+## 3. Port Strategy (Non-Standard)
+- Backend: 12842
+- Frontend: 12843
